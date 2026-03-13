@@ -33,6 +33,7 @@ def _create_redis_client(
     db: int = 0,
     username: str | None = None,
     password: str | None = None,
+    ssl: bool = False,
     decode_responses: bool = True,
 ) -> Redis:
     """Create a Redis client with the given parameters."""
@@ -43,6 +44,7 @@ def _create_redis_client(
         username=username,
         password=password,
         decode_responses=decode_responses,
+        ssl=ssl,
     )
 
 
@@ -66,6 +68,7 @@ def _create_redis_client_from_url(
         db=int(parsed_url.path.lstrip("/")) if parsed_url.path and parsed_url.path != "/" else 0,
         username=parsed_url.username,
         password=parsed_url.password or password,
+        ssl=parsed_url.scheme == 'rediss',
         decode_responses=decode_responses,
     )
 
@@ -138,6 +141,7 @@ class RedisStore(BaseDestroyStore, BaseEnumerateKeysStore, BaseContextManagerSto
         port: int = 6379,
         db: int = 0,
         password: str | None = None,
+        ssl: bool = False
     ) -> None:
         """Initialize the Redis store.
 
